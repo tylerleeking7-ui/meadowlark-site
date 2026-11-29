@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Meadowlark Tote Company</title>
+<meta name="description" content="Moving tote rentals delivered and picked up in Fargo-Moorhead, Grand Forks and Detroit Lakes. Two weeks from $99. Skip the cardboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-width color bands (sky hero, white body, yellow offer, black footer), one centered column inside each. */
+:root {
+  --bg: #FFFDF7; --surface: #FFFFFF; --fg: #17181A; --muted: #55564F; --line: #D9D6CB;
+  --sky: #CFE6F5; --yellow: #FFC61A; --on-yellow: #17181A; --pink: #F0609A; --on-pink: #17181A;
+  --tote: #17181A; --mark-a: #17181A; --mark-b: #FFC61A; --foot: #17181A; --on-foot: #FFFDF7;
+  --display: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+* { box-sizing: border-box; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; line-height: 1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+.band { padding-block: 72px; }
+.band-sky { background: var(--sky); }
+.band-yellow { background: var(--yellow); color: var(--on-yellow); }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-family: var(--display); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-name { font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1; }
+.logo-sub { font-family: var(--display); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.mark-a { fill: var(--mark-a); } .mark-b { fill: var(--mark-b); }
+.nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-weight: 500; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+.btn { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1.05rem; padding: 14px 26px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn-main { background: var(--yellow); color: var(--on-yellow); }
+.btn-main:hover { filter: brightness(0.95); }
+.btn-line { border-color: var(--fg); color: var(--fg); background: transparent; }
+.btn-line:hover { background: var(--fg); color: var(--bg); }
+.btn-dark { background: var(--on-yellow); color: #FFFDF7; }
+.btn-small { padding: 10px 20px; font-size: 0.95rem; }
+
+.promo { background: var(--foot); color: var(--on-foot); text-align: center; font-weight: 500; font-size: 0.95rem; }
+.promo .pill { display: inline-block; background: var(--pink); color: var(--on-pink); font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 8px; }
+.promo .wrap { padding-block: 10px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: center; padding-block: 48px 72px; }
+.hero-sub { font-size: 1.2rem; max-width: 34em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.facts { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-weight: 500; }
+.facts li { display: flex; gap: 10px; align-items: baseline; }
+.facts li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--fg); transform: translateY(1px); }
+.hero-art { width: 100%; max-width: 420px; justify-self: center; }
+.tote-body { fill: var(--tote); } .tote-lid { fill: var(--yellow); stroke: var(--tote); stroke-width: 5; }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--fg); padding-top: 16px; }
+.steps li::before { content: counter(step); font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.price { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.price .amt { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.price .was { color: var(--muted); font-size: 0.95rem; }
+.price .tag { align-self: flex-start; background: var(--yellow); color: var(--on-yellow); font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.price .meta { color: var(--muted); font-size: 0.95rem; }
+.fine { color: var(--muted); font-size: 0.95rem; max-width: 60em; }
+
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.offer { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+
+details { border-bottom: 1px solid var(--line); padding-block: 16px; }
+summary { font-family: var(--display); font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+details p { margin-top: 10px; max-width: 62ch; }
+
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label { font-weight: 600; font-size: 0.95rem; }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; min-height: 48px; }
+textarea { min-height: 96px; resize: vertical; }
+.note { grid-column: 1 / -1; background: var(--sky); border-radius: 10px; padding: 14px 16px; font-weight: 500; }
+
+footer { background: var(--foot); color: var(--on-foot); }
+footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center; }
+footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
+.addr { user-select: all; font-weight: 600; }
+
+@media (max-width: 820px) {
+  .hero, .offer { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { max-width: 300px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .why { grid-template-columns: minmax(0, 1fr); }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .band { padding-block: 52px; }
+  .nav .hide-narrow { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="promo"><div class="wrap"><span class="pill">Founders' offer</span>$20 to $60 off every bundle up to 3 bedrooms, plus a free third week. First 20 bookings only.</div></div>
+
+<div class="band-sky">
+  <header class="wrap top">
+    <a class="logo" href="#top" aria-label="Meadowlark Tote Company home">
+      <svg aria-hidden="true" width="46" height="46" viewBox="0 0 220 220"><circle class="mark-a" cx="110" cy="110" r="110"/><path class="mark-b" d="M28 104 Q70 52 110 100 Q150 52 192 104 Q150 82 110 138 Q70 82 28 104 Z"/></svg>
+      <span><span class="logo-name">Meadowlark</span><br><span class="logo-sub">Tote Company</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-narrow" href="#how">How it works</a>
+      <a class="hide-narrow" href="#prices">Prices</a>
+      <a class="hide-narrow" href="#faq">Questions</a>
+      <a class="btn btn-main btn-small" href="#book">Book your totes</a>
+    </nav>
+  </header>
+
+  <div class="wrap hero" id="top">
+    <div class="stack">
+      <h1>Moving made light.</h1>
+      <p class="hero-sub">Sturdy moving totes delivered to your door and picked up from your new one. No cardboard, no tape, no trips to the store. Serving Fargo-Moorhead, and as far as Grand Forks and Detroit Lakes.</p>
+      <div class="row">
+        <a class="btn btn-main" href="#book">Book your totes</a>
+        <a class="btn btn-line" href="#prices">See prices</a>
+      </div>
+      <ul class="facts">
+        <li>Delivered and picked up free in Fargo-Moorhead</li>
+        <li>Two full weeks with every bundle</li>
+        <li>Washed, sanitized and sealed before every rental</li>
+      </ul>
+    </div>
+    <svg class="hero-art" role="img" aria-label="A stack of three black moving totes with yellow lids, and a bird flying overhead" viewBox="0 0 420 420">
+      <path class="mark-a" d="M250 70 Q292 18 332 66 Q372 18 414 70 Q372 48 332 104 Q292 48 250 70 Z" transform="translate(-40 6) scale(0.8)"/>
+      <path class="tote-body" d="M70 330 L350 330 L338 404 Q337 410 330 410 L90 410 Q83 410 82 404 Z"/>
+      <rect class="tote-lid" x="56" y="310" width="308" height="24" rx="8"/>
+      <path class="tote-body" d="M70 232 L350 232 L338 304 Q337 310 330 310 L90 310 Q83 310 82 304 Z"/>
+      <rect class="tote-lid" x="56" y="212" width="308" height="24" rx="8"/>
+      <path class="tote-body" d="M70 134 L350 134 L338 206 Q337 212 330 212 L90 212 Q83 212 82 206 Z"/>
+      <rect class="tote-lid" x="56" y="114" width="308" height="24" rx="8"/>
+      <circle cx="210" cy="272" r="20" fill="#FFC61A"/>
+      <path d="M195 271 Q203 261 210 270 Q217 261 225 271 Q217 267 210 277 Q203 267 195 271 Z" fill="#17181A"/>
+    </svg>
+  </div>
+</div>
+
+<section class="band" id="how">
+  <div class="wrap stack">
+    <p class="eyebrow">How it works</p>
+    <h2>We fly in. You pack. We fly out.</h2>
+    <ol class="steps">
+      <li><h3>Book in two minutes</h3><p>Pick the bundle that fits your home and choose a delivery morning.</p></li>
+      <li><h3>We drop them at your door</h3><p>Clean totes, a hand truck and labels, stacked and sealed.</p></li>
+      <li><h3>Pack and move</h3><p>Lids snap shut and totes stack four high. Nothing gets crushed or rained on.</p></li>
+      <li><h3>We pick up at your new place</h3><p>Tell us when they're empty. Nothing to break down or haul away.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-sky" id="prices">
+  <div class="wrap stack">
+    <p class="eyebrow">Prices</p>
+    <h2>One price. Two weeks. Delivery included.</h2>
+    <div class="prices">
+      <div class="price"><h3>Studio</h3><span class="tag">Founders' price</span><div class="amt">$79</div><div class="was">Regularly $99</div><div class="meta">15 totes · 1 hand truck<br>Dorm room, studio or a single office</div></div>
+      <div class="price"><h3>1 bedroom</h3><span class="tag">Founders' price</span><div class="amt">$99</div><div class="was">Regularly $139</div><div class="meta">25 totes · 1 hand truck<br>Apartment or small condo</div></div>
+      <div class="price"><h3>2 bedroom</h3><span class="tag">Founders' price</span><div class="amt">$139</div><div class="was">Regularly $189</div><div class="meta">40 totes · 2 hand trucks<br>Larger apartment or small house</div></div>
+      <div class="price"><h3>3 bedroom</h3><span class="tag">Founders' price</span><div class="amt">$179</div><div class="was">Regularly $239</div><div class="meta">55 totes · 2 hand trucks<br>Family home</div></div>
+      <div class="price"><h3>4 bedroom</h3><div class="amt">$289</div><div class="meta">70 totes · 3 hand trucks<br>Large home</div></div>
+      <div class="price"><h3>Office</h3><div class="amt">$399</div><div class="meta">100 totes · 5 hand trucks<br>Business moves, three weeks</div></div>
+    </div>
+    <p class="fine">Every bundle includes delivery and pickup in Fargo, West Fargo and Moorhead, hand trucks, zip-tie seals and 40 peel-off labels. Founders' prices include a free third week. A 50% deposit holds your date and the balance is due at delivery. Sales tax is added.</p>
+    <p class="fine">Extra week $35 · Extra 5 totes $20 · Extra hand truck $15 · Packing paper $25 · Wardrobe box $12 · Delivery out to Grand Forks or Detroit Lakes $1 per mile each way beyond 15 miles · Pick up and return the totes yourself and save $30.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack">
+    <p class="eyebrow">Why totes beat boxes</p>
+    <h2>Leave the nest. Skip the cardboard.</h2>
+    <div class="why">
+      <div class="stack" style="gap:6px"><h3>Faster</h3><p>No building boxes and no tape. Open the lid and pack.</p></div>
+      <div class="stack" style="gap:6px"><h3>Tougher</h3><p>Each tote holds 75 pounds and stacks without sagging.</p></div>
+      <div class="stack" style="gap:6px"><h3>Cheaper than it looks</h3><p>Boxes, tape and paper for a 2-bedroom home often run $150 or more, and you still have to get rid of them.</p></div>
+      <div class="stack" style="gap:6px"><h3>No waste</h3><p>Every tote gets used hundreds of times. Your recycling bin stays empty.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-yellow">
+  <div class="wrap offer">
+    <div class="stack">
+      <h2>The Meadowlark promise</h2>
+      <p>If a tote arrives cracked or fails during your move, we replace it free and take a week off your bill.</p>
+      <p>Meadowlark Tote Company is a family business based in Fargo, run by Tyler and Sheyanne. We deliver every order ourselves.</p>
+    </div>
+    <div class="stack">
+      <h3>Realtors and property managers</h3>
+      <p>Give your clients a move they'll remember. Closing-gift bundles from $99 with your name on the labels.</p>
+      <p>Email <span class="addr">hello@meadowlarktote.com</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap stack">
+    <p class="eyebrow">Questions</p>
+    <h2>Good to know</h2>
+    <div>
+      <details><summary>How big are the totes?</summary><p>27 gallons, about 30 inches long, 20 wide and 15 tall. One holds roughly what two medium cardboard boxes do, up to 75 pounds.</p></details>
+      <details><summary>How many do I need?</summary><p>Pick the bundle that matches your bedrooms. If you run short, tell us and we'll bring 5 more for $20.</p></details>
+      <details><summary>Where do you deliver?</summary><p>Fargo, West Fargo and Moorhead are free. We also deliver as far north as Grand Forks and as far east as Detroit Lakes, for $1 a mile each way beyond 15 miles of downtown Fargo. We don't deliver farther than that.</p></details>
+      <details><summary>When do you deliver?</summary><p>Monday through Saturday mornings between 8 and noon. No Sunday deliveries. Book at least two days ahead.</p></details>
+      <details><summary>Do I have to be home?</summary><p>No. Tell us where to leave the stack and we'll send you a photo when it lands.</p></details>
+      <details><summary>How does payment work?</summary><p>A 50% deposit holds your delivery date. The rest is due before we deliver. We send a secure payment link for both.</p></details>
+      <details><summary>What if I need more time?</summary><p>Extra weeks are $35. Tell us before your pickup day and we'll move it.</p></details>
+      <details><summary>Are the totes clean?</summary><p>Every tote is washed, sanitized and zip-tie sealed before it reaches you. If the seal is broken, tell us and we'll swap it.</p></details>
+      <details><summary>What can't go in them?</summary><p>Nothing wet, flammable or alive. Please don't write on the totes or put tape on them; use the labels we give you.</p></details>
+      <details><summary>What if I lose or break one?</summary><p>Normal wear is on us. A lost or destroyed tote is $25 for the first and $10 for each after that.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky" id="book">
+  <div class="wrap stack">
+    <p class="eyebrow">Book</p>
+    <h2>Request your totes</h2>
+    <p style="max-width: 60ch">Send your details and we'll confirm your delivery morning, usually the same day, with a secure link for the 50% deposit.</p>
+    <form name="booking" method="POST" data-netlify="true" id="booking-form">
+      <input type="hidden" name="form-name" value="booking">
+      <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="b-phone">Mobile number</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="b-bundle">Bundle</label>
+        <select id="b-bundle" name="bundle" required>
+          <option value="">Choose a bundle</option>
+          <option>Studio, 15 totes, $79 founders' price</option>
+          <option>1 bedroom, 25 totes, $99 founders' price</option>
+          <option>2 bedroom, 40 totes, $139 founders' price</option>
+          <option>3 bedroom, 55 totes, $179 founders' price</option>
+          <option>4 bedroom, 70 totes, $289</option>
+          <option>Office, 100 totes, $399</option>
+          <option>Not sure, help me choose</option>
+        </select>
+      </div>
+      <div class="field"><label for="b-date">Delivery date (Monday to Saturday)</label><input id="b-date" name="delivery-date" type="date" required></div>
+      <div class="field"><label for="b-addr">Delivery address</label><input id="b-addr" name="delivery-address" autocomplete="street-address" required></div>
+      <div class="field full"><label for="b-pick">Pickup address, if different</label><input id="b-pick" name="pickup-address"></div>
+      <div class="field full"><label for="b-notes">Anything we should know? (stairs, gate codes, where to leave the stack)</label><textarea id="b-notes" name="notes"></textarea></div>
+      <div class="field full"><button class="btn btn-main" type="submit">Send booking request</button></div>
+      <p class="note" id="form-note" hidden></p>
+    </form>
+    <p class="fine">Prefer email? Write to <span class="addr">hello@meadowlarktote.com</span>. By booking you agree to our rental terms, which we send with your confirmation.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Back to top">
+      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 220 220"><circle class="mark-a" cx="110" cy="110" r="110"/><path class="mark-b" d="M28 104 Q70 52 110 100 Q150 52 192 104 Q150 82 110 138 Q70 82 28 104 Z"/></svg>
+      <span><span class="logo-name">Meadowlark</span><br><span class="logo-sub">Tote Company</span></span>
+    </a>
+    <div>Fargo · West Fargo · Moorhead · Grand Forks · Detroit Lakes<br><span class="addr">hello@meadowlarktote.com</span> · @meadowlarktote</div>
+    <div>Moving made light.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('booking-form');
+  var note = document.getElementById('form-note');
+  var host = location.hostname;
+  // The form only sends on the real site (Netlify hosting). Anywhere else it is a preview.
+  var live = /(^|\.)meadowlarktote\.com$/.test(host) || /\.netlify\.app$/.test(host);
+  form.addEventListener('submit', function (e) {
+    var d = document.getElementById('b-date').value;
+    if (d && new Date(d + 'T12:00:00').getDay() === 0) {
+      e.preventDefault();
+      note.textContent = 'We don\'t deliver on Sundays. Please pick Monday to Saturday.';
+      note.hidden = false;
+      return;
+    }
+    if (!live) {
+      e.preventDefault();
+      note.textContent = 'This is a preview, so nothing was sent. On the live site this request goes to hello@meadowlarktote.com.';
+      note.hidden = false;
+    }
+  });
+})();
+</script>
+
+</html>
