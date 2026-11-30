@@ -120,7 +120,7 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
-<div class="promo"><div class="wrap"><span class="pill">Founders' offer</span>$20 to $60 off every bundle up to 3 bedrooms, plus a free third week. First 20 bookings only.</div></div>
+<div class="promo"><div class="wrap"><span class="pill">Now booking January 2027</span>Founders' offer: $20 to $60 off every bundle up to 3 bedrooms, plus a free third week. First 20 bookings only.</div></div>
 
 <div class="band-sky">
   <header class="wrap top">
@@ -140,7 +140,7 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
   <div class="wrap hero" id="top">
     <div class="stack">
       <h1>Moving made light.</h1>
-      <p class="hero-sub">Sturdy moving totes delivered to your door and picked up from your new one. No cardboard, no tape, no trips to the store. Serving Fargo-Moorhead, and as far as Grand Forks and Detroit Lakes.</p>
+      <p class="hero-sub">Sturdy moving totes delivered to your door and picked up from your new one. No cardboard, no tape, no trips to the store. Serving Fargo-Moorhead, and as far as Grand Forks and Detroit Lakes. Now booking for January 2027.</p>
       <div class="row">
         <a class="btn btn-main" href="#book">Book your totes</a>
         <a class="btn btn-line" href="#prices">See prices</a>
@@ -231,7 +231,7 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
       <details><summary>How big are the totes?</summary><p>27 gallons, about 30 inches long, 20 wide and 15 tall. One holds roughly what two medium cardboard boxes do, up to 75 pounds.</p></details>
       <details><summary>How many do I need?</summary><p>Pick the bundle that matches your bedrooms. If you run short, tell us and we'll bring 5 more for $20.</p></details>
       <details><summary>Where do you deliver?</summary><p>Fargo, West Fargo and Moorhead are free. Outside Fargo-Moorhead we deliver as far east as Detroit Lakes for a flat $60 and as far north as Grand Forks for a flat $120. Each fee covers both drop-off and pickup. We don't deliver farther than that.</p></details>
-      <details><summary>When do you deliver?</summary><p>Monday through Saturday mornings between 8 and noon. No Sunday deliveries. Book at least two days ahead.</p></details>
+      <details><summary>When do you deliver?</summary><p>Monday through Saturday mornings between 8 and noon. No Sunday deliveries. Our first deliveries are in January 2027, and you can book your date now.</p></details>
       <details><summary>Do I have to be home?</summary><p>No. Tell us where to leave the stack and we'll send you a photo when it lands.</p></details>
       <details><summary>How does payment work?</summary><p>A 50% deposit holds your delivery date. The rest is due before we deliver. We send a secure payment link for both.</p></details>
       <details><summary>What if I need more time?</summary><p>Extra weeks are $35. Tell us before your pickup day and we'll move it.</p></details>
@@ -246,7 +246,7 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
   <div class="wrap stack">
     <p class="eyebrow">Book</p>
     <h2>Request your totes</h2>
-    <p style="max-width: 60ch">Send your details and we'll confirm your delivery morning, usually the same day, with a secure link for the 50% deposit.</p>
+    <p style="max-width: 60ch">We're booking deliveries from January 2027. Send your details and we'll confirm your delivery morning, usually the same day, with a secure link for the 50% deposit.</p>
     <form name="booking" method="POST" action="/thanks.html" data-netlify="true" id="booking-form">
       <input type="hidden" name="form-name" value="booking">
       <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
@@ -264,7 +264,7 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
           <option>Not sure, help me choose</option>
         </select>
       </div>
-      <div class="field"><label for="b-date">Delivery date (Monday to Saturday)</label><input id="b-date" name="delivery-date" type="date" required></div>
+      <div class="field"><label for="b-date">Delivery date (Monday to Saturday, from January 2027)</label><input id="b-date" name="delivery-date" type="date" min="2027-01-01" required></div>
       <div class="field"><label for="b-addr">Delivery address</label><input id="b-addr" name="delivery-address" autocomplete="street-address" required></div>
       <div class="field full"><label for="b-pick">Pickup address, if different</label><input id="b-pick" name="pickup-address"></div>
       <div class="field full"><label for="b-notes">Anything we should know? (stairs, gate codes, where to leave the stack)</label><textarea id="b-notes" name="notes"></textarea></div>
@@ -295,6 +295,12 @@ footer .mark-a { fill: #FFC61A; } footer .mark-b { fill: #17181A; }
   var live = /(^|\.)meadowlarktote\.com$/.test(host) || /\.netlify\.app$/.test(host);
   form.addEventListener('submit', function (e) {
     var d = document.getElementById('b-date').value;
+    if (d && d < '2027-01-01') {
+      e.preventDefault();
+      note.textContent = 'Our first deliveries are in January 2027. Please pick a date from January 1, 2027.';
+      note.hidden = false;
+      return;
+    }
     if (d && new Date(d + 'T12:00:00').getDay() === 0) {
       e.preventDefault();
       note.textContent = 'We don\'t deliver on Sundays. Please pick Monday to Saturday.';
